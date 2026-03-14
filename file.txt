@@ -1,0 +1,33 @@
+// Protein
+const protein = 2 * weight;
+
+// Fat range
+const fatMin = Math.max(0.5 * weight, 40);
+const fatMax = 0.8 * weight;
+
+// Calories
+const calories =
+  form.goal === "Fat Loss"
+    ? 22 * weight
+    : 30 * weight;
+
+// Carbs → remaining calories
+const caloriesFromProtein = protein * 4;
+const caloriesFromFat = fatMin * 9;
+const carbs = Math.max(
+  (calories - (caloriesFromProtein + caloriesFromFat)) / 4,
+  0
+);
+
+// Meals
+const proteinPerMeal = protein / parseInt(form.meals);
+
+setResults({
+  calories: Math.round(calories),
+  protein: Math.round(protein),
+  fatMin: Math.round(fatMin),
+  fatMax: Math.round(fatMax),
+  carbs: Math.round(carbs),
+  meals: form.meals,
+  proteinPerMeal: Math.round(proteinPerMeal)
+});

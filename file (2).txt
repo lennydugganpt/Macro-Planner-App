@@ -1,0 +1,37 @@
+    <Card label="Calories" value={results.calories} />
+    <Card label="Protein (g)" value={results.protein} />
+    <Card label="Fat Range (g)" value={`${results.fatMin} – ${results.fatMax}`} />
+    <Card label="Carbs (g)" value={results.carbs} />
+
+    <h3 className="text-lg font-semibold mt-4">Meals</h3>
+    <Card label="Protein per meal" value={results.proteinPerMeal} />
+    <Card label="Meal frequency" value={results.meals + " meals/day"} />
+  </div>
+
+  <div className="bg-white p-4 rounded shadow">
+    <h2 className="text-xl font-bold mb-4">Weekly Macro Targets</h2>
+    <Card label="Calories" value={weekly.calories} />
+    <Card label="Protein (g)" value={weekly.protein} />
+    <Card label="Fat Range (g)" value={`${weekly.fatMin} – ${weekly.fatMax}`} />
+    <Card label="Carbs (g)" value={weekly.carbs} />
+  </div>
+
+  <div className="bg-white p-4 rounded shadow">
+    <h2 className="text-xl font-bold mb-2">Nutrition Guidelines</h2>
+    <ul className="list-disc ml-6 space-y-1">
+      <li>Protein First: anchor every meal around protein</li>
+      <li>80–90% whole foods, 10–20% flexible foods</li>
+      <li>Weekly averages > daily perfection</li>
+      <li>Carbs adjust depending on calorie goals</li>
+    </ul>
+  </div>
+
+  <LeadForm />
+
+  <button
+    onClick={reset}
+    className="w-full bg-gray-700 text-white p-3 rounded"
+  >
+    Back
+  </button>
+</div>
